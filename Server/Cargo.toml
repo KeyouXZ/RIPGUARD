@@ -1,19 +1,9 @@
-[workspace]
-members = [
-    "src/bin",
-    "src/lib/ripguard-adapter",
-    "src/lib/ripguard-cli",
-    "src/lib/ripguard-config",
-    "src/lib/ripguard-handler",
-    "src/lib/ripguard-logger",
-    "src/lib/ripguard-model",
-    "src/lib/ripguard-route",
-    "src/lib/ripguard-service",
-]
-resolver = "3"
-license = "AGPL-3.0-or-later"
+[package]
+name = "ripguard"
+version = "0.1.2"
+edition = "2024"
 
-[workspace.dependencies]
+[dependencies]
 anyhow = "1.0.103"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
@@ -29,7 +19,7 @@ ort = { version = "2.0.0-rc.12", features = [
     "std",
     "tls-rustls",
 ], default-features = false }
-rand = "0.10.1"
+rand = "0.10.2"
 reqwest = { version = "0.13.4", features = [
     "json",
     "rustls",
@@ -38,20 +28,11 @@ tokio = { version = "1.52.3", features = ["full"] }
 axum = { version = "0.8.9", features = ["ws", "multipart"] }
 base64 = "0.22.1"
 fern = { version = "0.7.1", features = ["colored"] }
-humantime = "2.3.0"
-toml = "1.1.2+spec-1.1.0"
+humantime = "2.4.0"
+toml = "1.1.2"
 clap = { version = "4.6.1", features = ["derive"] }
 futures = "0.3.32"
 libloading = "0.9.0"
-
-ripguard-adapter = { path = "src/lib/ripguard-adapter" }
-ripguard-model = { path = "src/lib/ripguard-model" }
-ripguard-config = { path = "src/lib/ripguard-config" }
-ripguard-logger = { path = "src/lib/ripguard-logger" }
-ripguard-route = { path = "src/lib/ripguard-route" }
-ripguard-service = { path = "src/lib/ripguard-service" }
-ripguard-cli = { path = "src/lib/ripguard-cli" }
-ripguard-handler = { path = "src/lib/ripguard-handler" }
 
 [profile.dev]
 opt-level = 1
