@@ -49,7 +49,7 @@ pub(crate) async fn real_detection(app_state: &AppState, img_path: &str) -> Dete
 
         // Save the processed image
         let timestamp = Local::now().format("%Y-%m-%d_%H-%M-%S");
-        output_path = Some(format!("frames/detected/{}.png", timestamp));
+        output_path = Some(format!("frames/detected/{}.jpg", timestamp));
         out_img
             .save_with_format(
                 output_path.as_deref().unwrap_or_default(),

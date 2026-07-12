@@ -10,7 +10,7 @@ use crate::{
 use anyhow::{Context, Result};
 use image::RgbImage;
 use libloading::{Library, Symbol};
-use log::info;
+use log::{error, info};
 use ndarray::Array4;
 use std::{collections::VecDeque, path::PathBuf, process::exit, sync::Arc, time::Duration};
 use tokio::{
@@ -76,11 +76,19 @@ pub async fn start(port: &Option<u16>, config_path: &Option<PathBuf>) -> Result<
     let session = yolo::create_yolov8_session();
     info!("Model loaded!");
 
+    // Creating crypto provider
+    info!("Creating crypto provider...");
+    if let Err(_) = rustls::crypto::ring::default_provider().install_default() {
+        error!("Failed to install crypto provider");
+        exit(1);
+    }
+    info!("Crypto provider created!");
+
     info!("Loading reqwest client...");
     let req_client = match reqwest::Client::builder().build() {
         Ok(client) => client,
         Err(err) => {
-            log::error!("Failed to build reqwest client: {}", err);
+            error!("Failed to build reqwest client: {}", err);
             exit(1);
         }
     };

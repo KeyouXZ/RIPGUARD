@@ -8,7 +8,7 @@ use tokio::process::Command;
 pub(crate) async fn grab_frame() -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
     let timestamp = Local::now().format("%Y-%m-%d_%H-%M-%S");
 
-    let output_path = format!("frames/{}.png", timestamp);
+    let output_path = format!("frames/{}.jpg", timestamp);
 
     let status = tokio::time::timeout(
         Duration::from_secs(10), // 10 second timeout

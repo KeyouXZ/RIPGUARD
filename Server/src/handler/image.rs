@@ -27,7 +27,7 @@ pub async fn image_handler(
     };
 
     match tokio::fs::read(path).await {
-        Ok(bytes) => ([("Content-Type", "image/png")], bytes).into_response(),
+        Ok(bytes) => ([("Content-Type", "image/jpeg")], bytes).into_response(),
 
         Err(_) => StatusCode::NOT_FOUND.into_response(),
     }
