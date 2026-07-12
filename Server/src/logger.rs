@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 use crate::cli;
+use chrono::Local;
 use fern::{
     Dispatch,
     colors::{Color, ColoredLevelConfig},
 };
 use log::error;
-use std::time::SystemTime;
 
 pub fn setup_logger(args: &cli::Cli) -> Result<(), fern::InitError> {
     if !args.log_path.exists()
@@ -17,10 +17,7 @@ pub fn setup_logger(args: &cli::Cli) -> Result<(), fern::InitError> {
         return Err(why.into());
     }
 
-    let file_name = format!(
-        "{}.log",
-        humantime::format_rfc3339_seconds(SystemTime::now())
-    );
+    let file_name = format!("{}.log", Local::now().format("%Y-%m-%d_%H-%M-%S"));
     let log_path = args.log_path.join(file_name);
     let verbose = args.verbose;
     let log_level = if verbose {

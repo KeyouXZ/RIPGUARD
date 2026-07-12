@@ -19,10 +19,27 @@ use tokio::{
     sync::{Mutex, broadcast},
 };
 
+fn ort_library_name() -> &'static str {
+    #[cfg(target_os = "windows")]
+    {
+        "onnxruntime.dll"
+    }
+
+    #[cfg(target_os = "linux")]
+    {
+        "libonnxruntime.so"
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        "libonnxruntime.dylib"
+    }
+}
+
 pub async fn start(port: &Option<u16>, config_path: &Option<PathBuf>) -> Result<()> {
     // Check for libonnxruntime
     unsafe {
-        let lib = Library::new("libonnxruntime.so")
+        let lib = Library::new(ort_library_name())
             .map_err(|e| anyhow::anyhow!("Failed to load library: {e}"))?;
 
         let _: Symbol<unsafe extern "C" fn() -> *const std::ffi::c_void> = lib

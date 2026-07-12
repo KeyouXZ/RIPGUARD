@@ -6,36 +6,34 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.103"
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.150"
+serde_json = { version = "1.0.150", default-features = false, features = ["std"] }
 ab_glyph = "0.2.32"
-chrono = "0.4.45"
-image = "0.25.10"
-imageproc = "0.27.0"
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+imageproc = { version = "0.27.0", default-features = false, features = ["fft", "text"] }
 log = "0.4.33"
-ndarray = "0.17.2"
-ort = { version = "2.0.0-rc.12", features = [
+ndarray = { version = "0.17.2", default-features = false, features = ["std"] }
+ort = { version = "2.0.0-rc.12", default-features = false, features = [
     "load-dynamic",
     "api-24",
     "std",
-    "tls-rustls",
-], default-features = false }
-rand = "0.10.2"
-reqwest = { version = "0.13.4", features = [
+    "tls-rustls-no-provider",
+]}
+reqwest = { version = "0.13.4", default-features = false, features = [
     "json",
-    "rustls",
-], default-features = false }
-tokio = { version = "1.52.3", features = ["full"] }
-axum = { version = "0.8.9", features = ["ws", "multipart"] }
+    "rustls-no-provider",
+]}
+tokio = { version = "1.52.3", default-features = false, features= ["fs", "process", "rt-multi-thread"] }
+axum = { version = "0.8.9", default-features = false, features = ["ws", "multipart", "json", "http1"] }
 base64 = "0.22.1"
 fern = { version = "0.7.1", features = ["colored"] }
-humantime = "2.4.0"
 toml = "1.1.2"
 clap = { version = "4.6.1", features = ["derive"] }
 futures = "0.3.32"
 libloading = "0.9.0"
 
 [profile.dev]
-opt-level = 1
+opt-level = 0
 incremental = true
 
 [profile.dev.package."*"]
