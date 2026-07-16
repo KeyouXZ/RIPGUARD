@@ -1,0 +1,13 @@
+[package]
+name = "ripguard-log"
+version = "0.1.3"
+edition = "2024"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+chrono.workspace = true
+fern.workspace = true
+log.workspace = true
+ripguard-cli.workspace = true

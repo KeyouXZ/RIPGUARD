@@ -1,0 +1,14 @@
+[package]
+name = "ripguard-adapter"
+version = "0.1.3"
+edition = "2024"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+axum.workspace = true
+ort.workspace = true
+log.workspace = true
+ripguard-model.workspace = true
+ripguard-route.workspace = true

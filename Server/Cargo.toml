@@ -1,9 +1,18 @@
-[package]
-name = "ripguard"
-version = "0.1.2"
-edition = "2024"
+[workspace]
+members = [
+    "src/ripguard-adapter",
+    "src/ripguard-bin",
+    "src/ripguard-cli",
+    "src/ripguard-config",
+    "src/ripguard-handler",
+    "src/ripguard-log",
+    "src/ripguard-model",
+    "src/ripguard-route",
+    "src/ripguard-service"
+]
+resolver = "3"
 
-[dependencies]
+[workspace.dependencies]
 anyhow = "1.0.103"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = { version = "1.0.150", default-features = false, features = ["std"] }
@@ -32,6 +41,16 @@ clap = { version = "4.6.1", features = ["derive"] }
 futures = "0.3.32"
 libloading = "0.9.0"
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
+
+ripguard-adapter = { path = "src/ripguard-adapter" }
+ripguard-bin = { path = "src/ripguard-bin" }
+ripguard-cli = { path = "src/ripguard-cli" }
+ripguard-config = { path = "src/ripguard-config" }
+ripguard-handler = { path = "src/ripguard-handler" }
+ripguard-log = { path = "src/ripguard-log" }
+ripguard-model = { path = "src/ripguard-model" }
+ripguard-route = { path = "src/ripguard-route" }
+ripguard-service = { path = "src/ripguard-service" }
 
 [profile.dev]
 opt-level = 1

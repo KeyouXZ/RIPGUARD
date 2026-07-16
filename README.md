@@ -25,17 +25,17 @@ RIPGUARD aims to bridge this gap by providing:
 - A scalable backend designed with Rust for performance and reliability
 - An end-to-end workflow covering AI training, inference, and mobile deployment
 
-# Backend Workspace
-| Crate            | Responsibility        |
-| ---------------- | --------------------- |
-| ripguard-handler | HTTP handlers         |
-| ripguard-route   | API routing           |
-| ripguard-service | Business logic        |
-| ripguard-model   | Shared models         |
-| ripguard-config  | Configuration         |
-| ripguard-logger  | Logging               |
-| ripguard-cli     | CLI utilities         |
-| ripguard-adapter | External integrations |
+| Crate              | Responsibility        |
+| ------------------ | --------------------- |
+| `ripguard-adapter` | External integrations |
+| `ripguard-bin`     | Binary entry point    |
+| `ripguard-cli`     | CLI utilities         |
+| `ripguard-config`  | Configuration         |
+| `ripguard-handler` | HTTP & WS handlers    |
+| `ripguard-log`     | Logging               |
+| `ripguard-model`   | Shared models         |
+| `ripguard-route`   | API routing           |
+| `ripguard-service` | Detection logic       |
 
 ## Roadmap
 - [x] Android client
