@@ -19,7 +19,6 @@ import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-
 fun Bitmap.toJpegBytes(quality: Int = 95): ByteArray {
     val stream = ByteArrayOutputStream()
     this.compress(Bitmap.CompressFormat.JPEG, quality, stream)
@@ -35,7 +34,7 @@ fun base64ToBitmap(base64: String): Bitmap? {
     }
 }
 
-fun scanImage(detectionViewModel: DetectionViewModel, image: Bitmap, zoom: Float, onResult: (DetectionResult) -> Unit, onError: (IOException) -> Unit) {
+fun scanImage(detectionViewModel: DetectionViewModel, image: Bitmap, onResult: (DetectionResult) -> Unit, onError: (IOException) -> Unit) {
     detectionViewModel.setProcessing()
     // Convert into JPEG Bytes
     val jpegBytes = image.toJpegBytes()

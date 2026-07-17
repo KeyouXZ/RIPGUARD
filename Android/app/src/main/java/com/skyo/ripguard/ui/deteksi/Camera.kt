@@ -42,7 +42,6 @@ import com.skyo.ripguard.model.DetectionResult
 import com.skyo.ripguard.viewmodel.DetectionViewModel
 import java.io.IOException
 
-
 @SuppressLint("LocalContextResourcesRead")
 @OptIn(ExperimentalGetImage::class)
 @Composable
@@ -119,12 +118,7 @@ fun CameraLogic(detectionViewModel: DetectionViewModel, onResult: (DetectionResu
                                     val mediaImage = imageProxy.image
                                     if (mediaImage != null) {
                                         val bmp = imageProxy.toBitmap()
-                                        val zoomRatio = cameraRef
-                                            ?.cameraInfo
-                                            ?.zoomState
-                                            ?.value
-                                            ?.zoomRatio ?: 1f
-                                        scanImage(detectionViewModel, bmp, zoomRatio, onResult, onError)
+                                        scanImage(detectionViewModel, bmp, onResult, onError)
                                     }
                                 }
 
