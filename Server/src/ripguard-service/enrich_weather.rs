@@ -20,12 +20,16 @@ pub(crate) async fn enrich_weather(client: &reqwest::Client, detection: &mut Det
     );
 
     let wind_speed = async {
-        let res = tokio::time::timeout(Duration::from_secs(5), client.get(&url).send())
-            .await
-            .ok()?
-            .unwrap();
+        let res = match tokio::time::timeout(Duration::from_secs(5), client.get(&url).send()).await
+        {
+            Ok(res) => res.ok()?,
+            _ => return None,
+        };
 
-        let data = res.json::<ApiResponse>().await.ok()?;
+        let data = match res.json::<ApiResponse>().await {
+            Ok(data) => data,
+            _ => return None,
+        };
 
         Some(data.current_weather.windspeed as f32)
     }

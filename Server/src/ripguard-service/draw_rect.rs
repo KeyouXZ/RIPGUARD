@@ -7,11 +7,15 @@ use imageproc::{
     drawing::{draw_filled_rect_mut, draw_hollow_rect_mut, draw_text_mut},
     rect::Rect,
 };
+use log::error;
 use ripguard_model::detection::DetectionResult;
 
 pub fn generate_output_img(img: &mut RgbImage, results: &Vec<DetectionResult>) {
     let font_data = include_bytes!("../../assets/fonts/Arial.ttf");
-    let font = FontRef::try_from_slice(font_data as &[u8]).unwrap();
+    let Ok(font) = FontRef::try_from_slice(font_data as &[u8]) else {
+        error!("Failed to load font: {:?}", font_data);
+        return;
+    };
 
     let scale = PxScale::from(20.0);
     let text_offset = 24;

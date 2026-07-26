@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Keyou
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+use log::error;
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -41,10 +42,13 @@ impl Detection {
             return false;
         }
 
-        let now = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_millis() as u64;
+        let now = match SystemTime::now().duration_since(UNIX_EPOCH) {
+            Ok(duration) => duration.as_millis() as u64,
+            Err(_) => {
+                error!("Failed to get current time");
+                return false;
+            }
+        };
 
         let expires_at = self
             .created_at

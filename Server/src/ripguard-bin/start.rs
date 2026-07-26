@@ -75,7 +75,10 @@ pub async fn start(port: &Option<u16>, config_path: &Option<PathBuf>) -> Result<
 
     // Creating crypto provider
     info!("Creating crypto provider...");
-    if let Err(_) = rustls::crypto::ring::default_provider().install_default() {
+    if rustls::crypto::ring::default_provider()
+        .install_default()
+        .is_err()
+    {
         error!("Failed to install crypto provider");
         exit(1);
     }
@@ -109,7 +112,10 @@ pub async fn start(port: &Option<u16>, config_path: &Option<PathBuf>) -> Result<
 
     let cache_len = cache.lock().await.len();
     let last_id = if cache_len > 0 {
-        cache.lock().await.back().unwrap().id
+        match cache.lock().await.back() {
+            Some(back) => back.id,
+            None => 0,
+        }
     } else {
         0
     };

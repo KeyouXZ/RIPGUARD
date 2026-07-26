@@ -13,12 +13,20 @@ pub async fn report_handler(Json(payload): Json<ErrorReport>) -> impl IntoRespon
     let timestamp = Local::now().format("%Y-%m-%d_%H-%M-%S");
     let output_path = format!("reports/{}-{}.log", timestamp, payload.source);
 
-    let mut file = OpenOptions::new()
+    let mut file = match OpenOptions::new()
         .create(true)
         .append(true)
         .open(output_path)
         .await
-        .unwrap();
+    {
+        Ok(file) => file,
+        Err(e) => {
+            return Json(serde_json::json!({
+                "status": "error",
+                "message": format!("failed to open file: {}", e)
+            }));
+        }
+    };
 
     let log = format!(
         "--- ERROR REPORT ---\nplatform: {}\nsource: {}\nmessage:\n{}\n",

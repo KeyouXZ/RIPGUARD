@@ -4,27 +4,43 @@
 use axum::{
     Json,
     extract::{Multipart, State},
-    http::StatusCode,
     response::IntoResponse,
 };
 use ripguard_model::app_state::AppState;
 use ripguard_service::detect_service;
 
+fn send_error(e: impl std::fmt::Display) -> Json<serde_json::Value> {
+    Json(serde_json::json!({
+        "success": false,
+        "error": e.to_string(),
+    }))
+}
+
 pub async fn detect_handler(
     State(state): State<AppState>,
     mut multipart: Multipart,
 ) -> impl IntoResponse {
-    while let Some(field) = multipart.next_field().await.unwrap() {
+    while let Some(field) = match multipart.next_field().await {
+        Ok(field) => field,
+        Err(e) => {
+            return send_error(e);
+        }
+    } {
         let name = field.name().unwrap_or("");
 
         if name == "file" {
-            let data = field.bytes().await.unwrap();
+            let data = match field.bytes().await {
+                Ok(data) => data,
+                Err(e) => {
+                    return send_error(e);
+                }
+            };
+
             let data_size = data.len();
 
-            let results = detect_service::detect(&state, data)
-                .await
-                .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e))
-                .unwrap();
+            let Ok(results) = detect_service::detect(&state, data).await else {
+                return send_error("internal server error");
+            };
 
             return Json(serde_json::json!({
                 "success": true,
