@@ -1,15 +1,13 @@
-// Copyright (C) 2026 Keyou
+    // Copyright (C) 2026 Keyou
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package com.skyo.ripguard.ui.navbar
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Application
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +27,7 @@ import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,7 +51,6 @@ import com.skyo.ripguard.EducationViewModelSingleton
 import com.skyo.ripguard.LocationViewModelSingleton
 import com.skyo.ripguard.R
 import com.skyo.ripguard.controller.ChromeController
-import com.skyo.ripguard.controller.UseChrome
 import com.skyo.ripguard.ui.beranda.BerandaScreen
 import com.skyo.ripguard.ui.deteksi.DeteksiScreen
 import com.skyo.ripguard.ui.edukasi.EduScreen
@@ -62,8 +60,9 @@ import com.skyo.ripguard.ui.lokasi.LokasiScreen
 import com.skyo.ripguard.viewmodel.NavbarViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalMaterial3Api::class)
+    @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DefaultTopBar(
     navController: NavController,
@@ -76,6 +75,11 @@ fun DefaultTopBar(
     val currentDestination = Destination.entries.find { it.route == currentRoute }
 
     CenterAlignedTopAppBar(
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
         title = {
             Text(currentDestination?.label ?: text)
         },
@@ -109,7 +113,7 @@ fun BackPressWithConfirmation() {
             Toast.makeText(context, "Press back again to exit", Toast.LENGTH_SHORT).show()
 
             scope.launch {
-                kotlinx.coroutines.delay(2000)
+                kotlinx.coroutines.delay(2000.milliseconds)
                 backPressedOnce.value = false
             }
         }

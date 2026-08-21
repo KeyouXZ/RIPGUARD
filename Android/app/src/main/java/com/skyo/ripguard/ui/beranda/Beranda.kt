@@ -12,10 +12,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,13 +59,16 @@ fun BerandaScreen(chrome: ChromeController, topBar: @Composable () -> Unit, navT
         )
     )
 
-    // example of destination: Destination.LOKASI
-
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.beranda),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().drawWithContent {
+                drawContent()
+                drawRect(
+                    color = Color.White.copy(alpha = 0.6f)
+                )
+            },
             contentScale = ContentScale.Crop
         )
 
@@ -90,6 +99,9 @@ fun BerandaScreen(chrome: ChromeController, topBar: @Composable () -> Unit, navT
 
             menuItems.forEach { (title, desc, dest) ->
                 Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    ),
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         navTo(dest)
@@ -98,8 +110,8 @@ fun BerandaScreen(chrome: ChromeController, topBar: @Composable () -> Unit, navT
                     Column(
                         modifier = Modifier.padding(16.dp)
                     ) {
-                        Text(title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                        Text(desc)
+                        Text(title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(desc, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }

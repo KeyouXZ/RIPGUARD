@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +42,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.skyo.ripguard.model.DetectionResult
 import com.skyo.ripguard.viewmodel.DetectionViewModel
 import java.io.IOException
+import kotlin.time.Duration.Companion.milliseconds
 
 @SuppressLint("LocalContextResourcesRead")
 @OptIn(ExperimentalGetImage::class)
@@ -53,7 +55,7 @@ fun CameraLogic(detectionViewModel: DetectionViewModel, onResult: (DetectionResu
     var lineOffset by remember { mutableFloatStateOf(0f) }
 
     val context = LocalContext.current
-    val primaryColor = MaterialTheme.colorScheme.primary
+    val primaryColor = MaterialTheme.colorScheme.primaryContainer
 
     val scanRequestedState = remember { mutableStateOf(false) }
 
@@ -181,7 +183,7 @@ fun CameraLogic(detectionViewModel: DetectionViewModel, onResult: (DetectionResu
                 lineOffset += 5f
                 if (lineOffset > (0.6f * context.resources.displayMetrics.widthPixels))
                     lineOffset = 0f
-                kotlinx.coroutines.delay(16L)
+                kotlinx.coroutines.delay(16L.milliseconds)
             }
         }
 
@@ -189,9 +191,12 @@ fun CameraLogic(detectionViewModel: DetectionViewModel, onResult: (DetectionResu
             onClick = { scanRequestedState.value = true },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 10.dp)
+                .padding(bottom = 10.dp),
+            colors = ButtonDefaults.buttonColors(
+                primaryColor
+            )
         ) {
-            Text("Scan")
+            Text("Scan", color = MaterialTheme.colorScheme.primary)
         }
     }
 }
