@@ -92,9 +92,10 @@ fun BerandaScreen(chrome: ChromeController, topBar: @Composable () -> Unit, navT
                 Text(
                     text = "RIPGUARD",
                     fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                Text("Teknologi Cerdas untuk Pesisir yang Lebih Aman")
+                Text("Teknologi Cerdas untuk Pesisir yang Lebih Aman", color = MaterialTheme.colorScheme.primary)
             }
 
             menuItems.forEach { (title, desc, dest) ->

@@ -38,7 +38,7 @@ fun AppWithToast(context: Context, startTimestamp: Long, intentState: MutableSta
         }
     }
 
-    NavDrawer(intentState.value ?: Intent(), navViewModel)
+    NavDrawer(navViewModel)
 }
 
 class MainActivity : ComponentActivity() {

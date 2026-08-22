@@ -5,7 +5,6 @@ package com.skyo.ripguard.ui.navbar
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
@@ -81,7 +80,7 @@ fun DefaultTopBar(
             navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
         title = {
-            Text(currentDestination?.label ?: text)
+            Text(currentDestination?.label ?: text, color = MaterialTheme.colorScheme.primary)
         },
         navigationIcon = {
             IconButton(onClick = {
@@ -92,7 +91,8 @@ fun DefaultTopBar(
             }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu),
-                    contentDescription = "Menu"
+                    contentDescription = "Menu",
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -124,7 +124,6 @@ fun BackPressWithConfirmation() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavDrawer(
-    intent: Intent,
     navViewModel: NavbarViewModel
 ) {
     val navController = rememberNavController()
@@ -158,7 +157,8 @@ fun NavDrawer(
                             "RIPGUARD - Pantai Aman, Hati Tenang",
                             modifier = Modifier.padding(14.dp),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
                         )
 
                         Column {
@@ -166,11 +166,12 @@ fun NavDrawer(
                                 val selected = selectedDestination == destination
 
                                 NavigationDrawerItem(
-                                    label = { Text(destination.label) },
+                                    label = { Text(destination.label, color = MaterialTheme.colorScheme.primary) },
                                     icon = {
                                         Icon(
                                             painterResource(destination.icon),
-                                            contentDescription = destination.contentDescription
+                                            contentDescription = destination.contentDescription,
+                                            tint = MaterialTheme.colorScheme.primary
                                         )
                                     },
                                     selected = selected,

@@ -57,7 +57,7 @@ fun LocationTopBar(
             navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
         title = {
-            Text(currentDestination?.label ?: "Lokasi")
+            Text(currentDestination?.label ?: "Lokasi", color = MaterialTheme.colorScheme.primary)
         },
         navigationIcon = {
             IconButton(onClick = {
@@ -68,7 +68,8 @@ fun LocationTopBar(
             }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu),
-                    contentDescription = "Menu"
+                    contentDescription = "Menu",
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         },
@@ -77,7 +78,8 @@ fun LocationTopBar(
                 Box {
                     Icon(
                         painter = painterResource(R.drawable.cloud),
-                        contentDescription = "Connection Status"
+                        contentDescription = "Connection Status",
+                        tint = MaterialTheme.colorScheme.primary
                     )
 
                     Box(

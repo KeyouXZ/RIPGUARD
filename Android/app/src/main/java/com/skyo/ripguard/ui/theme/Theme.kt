@@ -3,7 +3,6 @@
 
 package com.skyo.ripguard.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -14,19 +13,27 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import com.skyo.ripguard.ui.theme.Cyan
 
 private val DarkColorScheme = darkColorScheme(
     primary = Color.White,
     primaryContainer = DarkCyan,
     secondaryContainer = DarkCyan,
 
+    onSurface = Color.White,
+    onSurfaceVariant = Color.White.copy(alpha = 0.8f),
+
+    surfaceVariant = DarkCyan
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Color.Black,
     primaryContainer = Cyan,
     secondaryContainer = Cyan,
+
+    onSurface = Color.Black,
+    onSurfaceVariant = Color.Black.copy(alpha = 0.8f),
+
+    surfaceVariant = Cyan
 )
 
 @Composable

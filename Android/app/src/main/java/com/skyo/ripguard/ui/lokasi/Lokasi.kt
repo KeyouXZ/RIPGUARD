@@ -14,6 +14,7 @@ import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -128,13 +129,13 @@ fun LokasiScreen(chrome: ChromeController, locationViewModel: LocationViewModel,
             FloatingActionButton(
                 onClick = { mapView.controller.zoomIn() }
             ) {
-                Text("+")
+                Text("+", color = MaterialTheme.colorScheme.primary)
             }
 
             FloatingActionButton(
                 onClick = { mapView.controller.zoomOut() }
             ) {
-                Text("−")
+                Text("−", color = MaterialTheme.colorScheme.primary)
             }
         }
 
